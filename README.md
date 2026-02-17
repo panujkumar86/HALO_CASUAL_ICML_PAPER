@@ -112,14 +112,13 @@ Cloud platforms supported: AWS ECS/EKS, Google Cloud Run/GKE, Azure Container In
 
 Performance
 
-Max Variables: 1,000
-Max Samples: 100,000
-Latency (p50): under 100ms
-Latency (p99): under 5s
-Throughput: 1,000 req/hour
+Max Variables: ~1,000
+Max Samples: ~100,000
+Latency (p50): ~under 100ms
+Latency (p99): ~under 5s
+Throughput: ~1,000 req/hour
 
-Configuration
-
+Configuration:
 Environment variables in .env file:
 SECRET_KEY (your-secret-key-min-32-chars)
 API_HOST (0.0.0.0)
@@ -128,23 +127,10 @@ MAX_VARIABLES (1000)
 MAX_SAMPLES (100000)
 RATE_LIMIT_PER_MINUTE (60)
 
-Contributing
 
-Fork the repository, create feature branch, commit changes, push to branch, and open pull request.
-
-License
-
-MIT License, see LICENSE file for details.
-
-Credits
-
+Credits:
 Built following recommendations from "The Landscape of Causal Discovery Data" (Brouillard et al., 2024), OWASP Security Guidelines, and FastAPI Best Practices.
 
-Support
-
-Documentation: See guides above
-Issues: GitHub Issues
-Email: support@example.com
 
 System Requirements
 
@@ -153,7 +139,3 @@ RAM: 16GB minimum (32GB recommended)
 CPU: Multi-core (4+ cores recommended)
 Storage: 10GB or more
 OS: Linux, macOS, Windows (with WSL2)
-
-Status: Production Ready
-Version: 1.0.0
-Last Updated: 2025
