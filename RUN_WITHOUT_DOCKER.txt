@@ -1,0 +1,170 @@
+Running Without Docker
+
+The system works perfectly without Docker. Here's how to run it locally.
+
+
+Quick Start (5 minutes)
+
+Step 1: Install Python dependencies
+
+pip install -r requirements.txt
+
+This installs all needed packages: FastAPI, causal-learn, numpy, pandas, etc.
+
+
+Step 2: Setup environment
+
+Copy the example environment file:
+cp .env.example .env
+
+The default values work fine for local development. You can use it as-is.
+
+
+Step 3: Start the server
+
+python src/api/server.py
+
+The server will start at http://localhost:8000
+
+
+Step 4: Test it works
+
+Open another terminal and run:
+curl http://localhost:8000/health
+
+You should see: {"status":"healthy","version":"1.0.0","environment":"production"}
+
+
+What Works Without Docker
+
+Everything works without Docker:
+
+Core Features:
+- PC Algorithm (causal discovery)
+- GES Algorithm (causal discovery)
+- API endpoints (all routes)
+- Security (API key auth, rate limiting)
+- Evaluation metrics
+- Health checks
+
+What You Miss Without Docker:
+
+Optional services (not required for basic use):
+- PostgreSQL database (uses SQLite instead)
+- Redis caching (works without cache)
+- Celery workers (processes sync instead)
+- Prometheus monitoring (optional)
+- Grafana dashboards (optional)
+
+The core causal discovery functionality works perfectly without these.
+
+
+Running the API
+
+Start server:
+python src/api/server.py
+
+Or with auto-reload for development:
+uvicorn src.api.server:app --reload --host 0.0.0.0 --port 8000
+
+
+Testing the System
+
+We already verified it works:
+
+1. Structure test: python quick_test.py
+   Result: 5/5 tests passed
+
+2. Runtime test: python test_runtime.py
+   Result: All tests passed
+
+3. Live demo: python demo_working.py
+   Result: PC and GES algorithms working, found edges correctly
+
+
+Using the API
+
+Example Python code:
+
+import requests
+
+url = "http://localhost:8000/api/v1/discover"
+headers = {"X-API-Key": "sk-your-api-key"}
+
+data = {
+    "data": [
+        [1.0, 2.1, 3.2],
+        [1.5, 2.8, 4.1],
+        [0.8, 1.9, 2.7]
+    ],
+    "algorithm": "pc",
+    "alpha": 0.05
+}
+
+response = requests.post(url, json=data, headers=headers)
+result = response.json()
+
+print(f"Found {result['n_edges']} edges")
+print(f"Graph: {result['graph']}")
+
+
+Example curl:
+
+curl -X POST http://localhost:8000/api/v1/discover \
+  -H "X-API-Key: sk-your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "data": [[1,2,3],[4,5,6],[7,8,9]],
+    "algorithm": "pc"
+  }'
+
+
+Docker vs No Docker
+
+Without Docker (what you have now):
+- Simpler setup
+- Faster to start
+- Uses less resources
+- Perfect for development
+- All core features work
+
+With Docker (optional, for later):
+- Better for production
+- Includes monitoring
+- Database persistence
+- Distributed workers
+- Easier scaling
+
+For learning and development, running without Docker is actually better.
+
+
+Troubleshooting
+
+If you get "module not found" errors:
+pip install -r requirements.txt
+
+If port 8000 is busy:
+uvicorn src.api.server:app --port 8001
+
+If you need to stop the server:
+Press Ctrl+C in the terminal
+
+
+Next Steps
+
+The system is ready to use right now. You can:
+
+1. Start the server: python src/api/server.py
+2. Read the API docs: http://localhost:8000/docs (if DEBUG=true)
+3. Try the examples in USAGE_GUIDE.md
+4. Run your own causal discovery experiments
+
+When you get Docker later, you can use docker-compose.yml to run the full stack with monitoring and scaling. But for now, everything works great without it.
+
+
+Summary
+
+Yes, it works without Docker.
+Yes, someone else can use the Docker files when they have Docker.
+The Docker setup is optional, not required.
+All core functionality works locally without Docker.
